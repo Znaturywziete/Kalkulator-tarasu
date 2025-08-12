@@ -1,0 +1,416 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.7">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="pl"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta charset="UTF-8" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;title&gt;Kalkulator tarasu Turbo&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>body {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin: 24px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>line-height: 1.35;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: #f4f4f4;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.logo-container {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text-align: center;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 30px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.logo {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>max-width: 320px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>fieldset {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid #ddd;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 16px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 24px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: #fff;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>label {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: block;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin: 10px 0 4px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 600;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>input,</p>
+<p class="p1"><span class="Apple-converted-space">    </span>select {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 15px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.row {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: grid;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>grid-template-columns: 1fr 1fr;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>gap: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.btn {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: #0a7;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #fff;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 10px 14px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 700;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.note {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #555;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 13px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.out {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: #f8f9fa;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.warn {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #b00;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 600;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>table {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-collapse: collapse;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>th,</p>
+<p class="p1"><span class="Apple-converted-space">    </span>td {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid #ccc;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 6px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text-align: center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>th {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: #eee;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>canvas {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: #fff;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid #ccc;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: block;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="logo-container"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;img src="https://www.dropbox.com/scl/fi/m7i21whpx1ji8w029guvq/Zrzut-ekranu-2025-08-12-o-16.15.08.png?rlkey=qw7836gp96mcqrs4qv36h2lna&amp;st=j2tj6387&amp;raw=1" alt="Z NATURY WZIĘTE" class="logo" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;h1&gt;Kalkulator legarów&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;fieldset&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="row"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;label&gt;Długość tarasu [mm]&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;input id="deckLengthJoist" type="number" min="1" placeholder="np. 5000" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;label&gt;Rozstaw legarów [mm]&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;input id="joistSpacing" type="number" min="1" placeholder="np. 400" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="row"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;label&gt;Start pierwszego legara [mm]&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;input id="joistStart" type="number" min="0" placeholder="np. 0" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;label&gt;Grubość legara [mm]&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;input id="joistThickness" type="number" min="1" placeholder="np. 45" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;button class="btn" id="calcJoists"&gt;Oblicz legary&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="out" id="outJoists"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;canvas id="joistCanvas" width="500" height="150"&gt;&lt;/canvas&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/fieldset&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;h1&gt;Kalkulator desek tarasowych&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;fieldset&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;legend&gt;Wejście&lt;/legend&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="row"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;label&gt;Długość tarasu [mm]&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;input id="lenDeck" type="number" min="1" placeholder="np. 5000" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;label&gt;Szerokość tarasu [mm]&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;input id="widDeck" type="number" min="1" placeholder="np. 3000" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="row"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;label&gt;Szerokość deski (lico) [mm]&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;input id="boardW" type="number" min="1" placeholder="np. 145" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;label&gt;Długość deski [mm] (opcjonalnie)&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;input id="boardL" type="number" min="1" placeholder="np. 4000" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="row"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;label&gt;Orientacja desek&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;select id="orient"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;option value="wzdluz"&gt;Wzdłuż długości tarasu&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;option value="wszerz"&gt;Wzdłuż szerokości tarasu&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;label&gt;Dylatacja przy ścianach/krawędziach [mm]&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;input id="edgeGap" type="number" min="0" placeholder="np. 12" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="row"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;label&gt;Materiał deski&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;select id="material"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;option value="iglaste"&gt;Drewno iglaste (sosna/modrzew)&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;option value="twarde"&gt;Drewno twarde/egzotyczne/termowane&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;option value="kompozyt"&gt;Kompozyt&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;label&gt;Wilgotność przy montażu&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;select id="moist"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;option value="suche"&gt;Suche/ustabilizowane&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;option value="mokre"&gt;Mokre/świeże impregnowane&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="row"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;label&gt;Dylatacja między deskami [mm]&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;input id="gap" type="number" placeholder="Auto wg materiału" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="note" id="gapNote"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;label&gt;Minimalna szerokość ostatniej deski [mm]&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;input id="minLast" type="number" min="0" placeholder="np. 35" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;button class="btn" id="calc"&gt;Przelicz&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/fieldset&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;fieldset&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;legend&gt;Wyniki&lt;/legend&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="out" id="out"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;canvas id="deckCanvas" width="500" height="150"&gt;&lt;/canvas&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/fieldset&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function recommendGap(material, moist) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (material === 'kompozyt') return {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>def: 4,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>note: 'Zawsze sprawdź zalecenia producenta kompozytu.'</p>
+<p class="p1"><span class="Apple-converted-space">      </span>};</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (material === 'twarde') return {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>def: 6,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>note: 'Drewno twarde wymaga większej dylatacji.'</p>
+<p class="p1"><span class="Apple-converted-space">      </span>};</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (material === 'iglaste') {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return moist === 'mokre' ?</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{</p>
+<p class="p1"><span class="Apple-converted-space">            </span>def: 8,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>note: 'Mokre drewno iglaste wymaga większej dylatacji.'</p>
+<p class="p1"><span class="Apple-converted-space">          </span>} :</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{</p>
+<p class="p1"><span class="Apple-converted-space">            </span>def: 6,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>note: 'Suche drewno iglaste — standardowa dylatacja.'</p>
+<p class="p1"><span class="Apple-converted-space">          </span>};</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>def: 5,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>note: ''</p>
+<p class="p1"><span class="Apple-converted-space">      </span>};</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function mustHave(id) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const el = document.getElementById(id);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const val = el.value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return val === '' ? null : Number(val);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function calcJoists() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const spacing = mustHave('joistSpacing');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const length = mustHave('deckLengthJoist');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const start = mustHave('joistStart');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const thickness = mustHave('joistThickness');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (spacing === null || length === null || start === null || thickness === null) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('outJoists').innerHTML = '&lt;span class="warn"&gt;Uzupełnij wszystkie pola: długość, rozstaw, start i grubość.&lt;/span&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (spacing &lt;= 0 || length &lt;= 0 || start &lt; 0 || start &gt;= length || thickness &lt;= 0) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('outJoists').innerHTML = '&lt;span class="warn"&gt;Podaj poprawne wartości dodatnie. Start nie może być większy lub równy długości.&lt;/span&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const usableLength = length - start;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const joistCount = Math.floor(usableLength / spacing) + 1;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const lastGap = usableLength - (joistCount - 1) * spacing;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('outJoists').innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;table&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;tr&gt;&lt;th&gt;Liczba legarów&lt;/th&gt;&lt;td&gt;${joistCount}&lt;/td&gt;&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;tr&gt;&lt;th&gt;Start pierwszego legara&lt;/th&gt;&lt;td&gt;${start} mm&lt;/td&gt;&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;tr&gt;&lt;th&gt;Grubość legara&lt;/th&gt;&lt;td&gt;${thickness} mm&lt;/td&gt;&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;tr&gt;&lt;th&gt;Odstęp ostatniego legara od końca&lt;/th&gt;&lt;td&gt;${lastGap} mm&lt;/td&gt;&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/table&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const ctx = document.getElementById('joistCanvas').getContext('2d');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>ctx.clearRect(0, 0, 500, 150);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const scale = 500 / length;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>for (let i = 0; i &lt; joistCount; i++) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const x = (start + i * spacing) * scale;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>ctx.fillStyle = "#0a7";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>ctx.fillRect(x, 0, Math.max(1, 4 * scale * (thickness / 45)), 150);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function calcDeck() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const len = mustHave('lenDeck');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const wid = mustHave('widDeck');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const boardW = mustHave('boardW');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const edgeGap = mustHave('edgeGap');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const minLast = mustHave('minLast');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const boardLraw = document.getElementById('boardL').value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const boardL = boardLraw === '' ? null : Number(boardLraw);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const orient = document.getElementById('orient').value;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const material = document.getElementById('material').value;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const moist = document.getElementById('moist').value;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (len === null || wid === null || boardW === null || edgeGap === null || minLast === null) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('out').innerHTML = '&lt;span class="warn"&gt;Uzupełnij: długość, szerokość tarasu, szerokość deski, dylatację krawędzi i minimalną ostatniej.&lt;/span&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>// gap: jeśli puste — rekomendacja</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const gapInput = document.getElementById('gap').value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>let gap;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (gapInput === '' || isNaN(Number(gapInput))) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const rec = recommendGap(material, moist);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>gap = rec.def;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('gapNote').innerText = `${rec.note} (Użyty odstęp: ${gap} mm)`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>gap = Math.max(0, Number(gapInput));</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('gapNote').innerText = '';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (len &lt;= 0 || wid &lt;= 0 || boardW &lt;= 0 || edgeGap &lt; 0 || minLast &lt; 0) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('out').innerHTML = '&lt;span class="warn"&gt;Podaj poprawne wartości dodatnie.&lt;/span&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const across = orient === 'wzdluz' ? wid : len;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const along = orient === 'wzdluz' ? len : wid;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const usable = across - 2 * edgeGap;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (usable &lt;= 0) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('out').innerHTML = '&lt;span class="warn"&gt;Dylatacje krawędzi są za duże — używalna szerokość ≤ 0.&lt;/span&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>let nFull = Math.floor(usable / (boardW + gap));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>let lastBoard = usable - nFull * (boardW + gap);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>let totalInRow = lastBoard &gt; 0 ? (nFull + 1) : nFull;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (totalInRow === 0) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>nFull = 0;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>lastBoard = usable;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>totalInRow = 1;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>let adjusted = false;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const originalFull = nFull;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>while (lastBoard &gt; 0 &amp;&amp; lastBoard &lt; minLast &amp;&amp; nFull &gt; 0) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>nFull -= 1;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>lastBoard = usable - nFull * (boardW + gap);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>totalInRow = nFull + 1;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>adjusted = true;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>let cannotMeetMinLast = false;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (lastBoard &gt; 0 &amp;&amp; lastBoard &lt; minLast &amp;&amp; nFull === 0) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>cannotMeetMinLast = true;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>let runs = 1;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (boardL &amp;&amp; boardL &gt; 0) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>runs = Math.ceil(along / boardL);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const totalBoards = totalInRow * runs;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('out').innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;table&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;tr&gt;&lt;th&gt;Pełne deski w rzędzie&lt;/th&gt;&lt;td&gt;${nFull}&lt;/td&gt;&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;tr&gt;&lt;th&gt;Szerokość ostatniej deski&lt;/th&gt;&lt;td&gt;${lastBoard === 0 ? '— brak (dokładne dopasowanie)' : (Math.round(lastBoard) + ' mm')}&lt;/td&gt;&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;tr&gt;&lt;th&gt;Łącznie desek w rzędzie&lt;/th&gt;&lt;td&gt;${totalInRow}&lt;/td&gt;&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;tr&gt;&lt;th&gt;Odcinki po długości (z podaną długością deski)&lt;/th&gt;&lt;td&gt;${runs}&lt;/td&gt;&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;tr&gt;&lt;th&gt;Całkowita liczba desek&lt;/th&gt;&lt;td&gt;&lt;strong&gt;${totalBoards}&lt;/strong&gt;&lt;/td&gt;&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>${adjusted ? `&lt;tr&gt;&lt;th colspan="2" style="color:#b50"&gt;Uwaga: zmniejszono liczbę pełnych desek z ${originalFull} → ${nFull}, aby ostatnia miała ≥ ${minLast} mm&lt;/th&gt;&lt;/tr&gt;` : ''}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>${cannotMeetMinLast ? `&lt;tr&gt;&lt;th colspan="2" style="color:#b00"&gt;Nie da się uzyskać ostatniej ≥ ${minLast} mm przy obecnych parametrach.&lt;/th&gt;&lt;/tr&gt;` : ''}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/table&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>// Rysunek (oś X = długość, oś Y = szerokość/ile desek)</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const ctx = document.getElementById('deckCanvas').getContext('2d');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const canvasW = 500,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>canvasH = 150;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>ctx.clearRect(0, 0, canvasW, canvasH);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const scaleAlong = canvasW / along;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const scaleAcross = canvasH / across;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>ctx.fillStyle = '#fff';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>ctx.fillRect(0, 0, canvasW, canvasH);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>ctx.strokeStyle = '#ccc';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>ctx.strokeRect(0, 0, canvasW, canvasH);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>let posY = edgeGap * scaleAcross;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>for (let i = 0; i &lt; totalInRow; i++) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const isLast = (i === totalInRow - 1);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const wmm = (isLast &amp;&amp; lastBoard &gt; 0) ? Math.min(lastBoard, boardW) : boardW;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const h = Math.max(1, wmm * scaleAcross);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>ctx.fillStyle = i % 2 === 0 ? '#c96' : '#d87';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>ctx.fillRect(0, posY, canvasW, h);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (!isLast) posY += h + gap * scaleAcross;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (boardL &amp;&amp; boardL &gt; 0) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>ctx.setLineDash([4, 4]);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>ctx.strokeStyle = '#444';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>ctx.lineWidth = 1;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const runsLines = Math.ceil(along / boardL);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>for (let r = 1; r &lt; runsLines; r++) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const x = r * boardL * scaleAlong;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>ctx.beginPath();</p>
+<p class="p1"><span class="Apple-converted-space">          </span>ctx.moveTo(x, 0);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>ctx.lineTo(x, canvasH);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>ctx.stroke();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>ctx.setLineDash([]);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('calcJoists').addEventListener('click', calcJoists);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('calc').addEventListener('click', calcDeck);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Brak auto-obliczeń na start</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
